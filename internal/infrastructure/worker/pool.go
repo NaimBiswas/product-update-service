@@ -1,11 +1,9 @@
 package worker
 
 import (
-	"sync"
-
-	ports "NaimBiswas/pus/internal/domain/interfaces"
+	"NaimBiswas/pus/internal/domain/interfaces"
 	"NaimBiswas/pus/internal/domain/models"
-	"NaimBiswas/pus/pkg/logger"
+	"sync"
 )
 
 // Pool manages a pool of workers
@@ -14,15 +12,15 @@ type Pool struct {
 	jobQueue   chan models.ProductEvent
 	workerPool chan chan models.ProductEvent
 	maxWorkers int
-	store      ports.ProductRepository
-	queue      ports.EventQueue
-	logger     logger.Logger
+	store      interfaces.ProductRepository
+	queue      interfaces.EventQueue
+	logger     interfaces.Logger
 	wg         sync.WaitGroup
 	quit       chan bool
 }
 
 // NewPool creates a new worker pool
-func NewPool(maxWorkers, queueSize int, store ports.ProductRepository, queue ports.EventQueue, logger logger.Logger) *Pool {
+func NewPool(maxWorkers int,queueSize int, store interfaces.ProductRepository, queue interfaces.EventQueue, logger interfaces.Logger) *Pool {
 	return &Pool{
 		workers:    make([]*Worker, 0, maxWorkers),
 		jobQueue:   make(chan models.ProductEvent, queueSize),

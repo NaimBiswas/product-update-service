@@ -3,7 +3,6 @@ package worker
 import (
 	"NaimBiswas/pus/internal/domain/interfaces"
 	"NaimBiswas/pus/internal/domain/models"
-	"NaimBiswas/pus/pkg/logger"
 )
 
 // Worker processes product events
@@ -11,12 +10,12 @@ type Worker struct {
 	workerPool chan chan models.ProductEvent
 	jobChannel chan models.ProductEvent
 	store      interfaces.ProductRepository
-	logger     logger.Logger
+	logger     interfaces.Logger
 	quit       chan bool
 }
 
 // NewWorker creates a new worker
-func NewWorker(workerPool chan chan models.ProductEvent, store interfaces.ProductRepository, logger logger.Logger) *Worker {
+func NewWorker(workerPool chan chan models.ProductEvent, store interfaces.ProductRepository, logger interfaces.Logger) *Worker {
 	return &Worker{
 		workerPool: workerPool,
 		jobChannel: make(chan models.ProductEvent),
